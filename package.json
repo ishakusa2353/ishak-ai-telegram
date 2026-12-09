@@ -1,0 +1,10 @@
+{
+  "name": "ishak-ai-telegram",
+  "version": "1.0.0",
+  "description": "Ishak Ai — Telegram personal AI assistant (userbot). Powered By Ishak Nayeem.",
+  "main": "index.js",
+  "scripts": { "start": "node index.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "telegram": "^2.26.0" },
+  "license": "ISC"
+}
