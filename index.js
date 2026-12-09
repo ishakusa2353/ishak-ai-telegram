@@ -14,6 +14,14 @@ const makeHandler = require('./lib/handler');
 const { startWeb } = require('./lib/web');
 const ai = require('./lib/ai');
 
+// GramJS prints a harmless "TIMEOUT" from its update keep-alive loop every ~40s; hide only that noise.
+const _origErr = console.error;
+console.error = (...a) => {
+    const s = a.map((x) => (x && x.stack) || String(x)).join(' ');
+    if (/TIMEOUT/.test(s) && /updates\.js/.test(s)) return;
+    _origErr(...a);
+};
+
 process.on('unhandledRejection', (e) => console.warn('[unhandledRejection]', e && (e.errorMessage || e.message || e)));
 process.on('uncaughtException', (e) => console.warn('[uncaughtException]', e && (e.errorMessage || e.message || e)));
 
