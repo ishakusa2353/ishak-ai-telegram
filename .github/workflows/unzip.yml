@@ -1,0 +1,18 @@
+name: unzip
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -q telegram-bot.zip -d tmp
+          cp -r tmp/*/. .
+          rm -rf tmp telegram-bot.zip
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git add -A
+          git commit -m unpack
+          git push
